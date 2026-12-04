@@ -2,21 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>위스키온더락</title>
 <meta name="apple-mobile-web-app-title" content="위스키온더락">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#161412">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <style>
-  html, body { margin: 0; height: 100%; background: #f6f1e7; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .35s ease; }
+  html, body { margin: 0; height: 100%; background: #161412; overflow: hidden; }
+  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: transparent; opacity: 0; transition: opacity .35s ease; }
   iframe.on { opacity: 1; }
   #splash { position: fixed; inset: 0; z-index: 2; background: #f6f1e7; transition: background-color .35s ease; pointer-events: none; }
   #splash.clear { background-color: rgba(246, 241, 231, 0); }
@@ -60,6 +60,8 @@
     try { w.postMessage(msg, '*'); } catch (e) {}
     try { for (var i = 0; i < w.frames.length; i++) bcast(w.frames[i], msg); } catch (e) {}
   }
+  // 앱에 홈 화면 앱의 화면 높이를 알려 줌(진단용)
+  setInterval(function () { bcast(app.contentWindow, { band: 'shell', h: window.innerHeight, sh: screen.height }); }, 2000);
   function go() {
     if (finished || !introDone || !target) return;
     finished = true;
@@ -78,11 +80,12 @@
       var r = logo.getBoundingClientRect();
       var s = target.w / r.width;
       var dx = (target.x + target.w / 2) - (r.left + r.width / 2);
-      var dy = (target.y + target.h / 2) - (r.top + r.height / 2);
+      var top0 = app.getBoundingClientRect().top;   // 상단 상태바 높이만큼 내려간 앱 위치
+      var dy = (top0 + target.y + target.h / 2) - (r.top + r.height / 2);
       var MOVE = 1600, fading = false;
       logo.style.transition = 'transform ' + MOVE + 'ms cubic-bezier(.4, 0, .2, 1)';
       logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
-      var line = target.y + target.h + 30;   // 제목 문구 위쪽 선
+      var line = top0 + target.y + target.h + 30;   // 제목 문구 위쪽 선
       function fadeIn() {
         if (fading) return;
         fading = true;
