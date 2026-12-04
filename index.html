@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>위스키온더락</title>
 <meta name="apple-mobile-web-app-title" content="위스키온더락">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <style>
   html, body { margin: 0; height: 100%; background: #161412; }
-  #splash { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); background: #f6f1e7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 14px -apple-system, sans-serif; color: #615c55; transition: opacity .3s; }
+  #splash { position: fixed; left: 0; right: 0; bottom: 0; top: 0; background: #f6f1e7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 14px -apple-system, sans-serif; color: #615c55; transition: opacity .3s; }
   #splash img { width: 120px; height: 120px; object-fit: contain; animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(.92); opacity: .7; } }
-  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: transparent; opacity: 0; transition: opacity .3s; }
+  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .3s; }
   iframe.on { opacity: 1; }
   #splash a { color: #615c55; font-size: 12px; display: none; }
 </style>
