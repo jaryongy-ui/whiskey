@@ -3,28 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>위스키온더락</title>
 <meta name="apple-mobile-web-app-title" content="위스키온더락">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#161412">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <style>
-  /* 아이폰 상단 상태바(시간·배터리) 영역만큼 앱을 아래로 내리고, 그 자리는 헤더 색으로 채움 */
   html, body { margin: 0; height: 100%; background: #161412; }
-  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #f6f5f2; }
-  .fallback { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; font: 13px sans-serif; color: #888; z-index: -1; }
+  #splash { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); background: #f6f1e7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 14px -apple-system, sans-serif; color: #615c55; transition: opacity .3s; }
+  #splash img { width: 120px; height: 120px; object-fit: contain; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(.92); opacity: .7; } }
+  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: transparent; opacity: 0; transition: opacity .3s; }
+  iframe.on { opacity: 1; }
+  #splash a { color: #615c55; font-size: 12px; display: none; }
 </style>
 </head>
 <body>
-<!-- 아래 주소를 위스키온더락 웹 앱 주소(/exec로 끝나는 주소)로 바꿔 주세요 -->
+<div id="splash"><img src="icon-192.png" alt=""><div>불러오는 중…</div><a id="direct" href="#">화면이 계속 안 뜨면 여기를 눌러 주세요</a></div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbzQdCZEh688JkNL8sVCgl9V2WwsKZESKgjxO_5xvsCS168Hf3BiytClwBrrDry-e_nREw/exec" allow="clipboard-write" title="위스키온더락 합주 매칭"></iframe>
-<p class="fallback">화면이 보이지 않으면 <a id="direct" href="#">여기</a>를 눌러 주세요.</p>
 <script>
-  document.getElementById('direct').href = document.getElementById('app').src;
+  var app = document.getElementById('app'), splash = document.getElementById('splash');
+  document.getElementById('direct').href = app.src;
+  function show() { app.classList.add('on'); splash.style.opacity = 0; setTimeout(function () { splash.style.display = 'none'; }, 400); }
+  app.addEventListener('load', function () { setTimeout(show, 600); });
+  setTimeout(function () { document.getElementById('direct').style.display = 'block'; }, 12000);
+  setTimeout(show, 20000);
 </script>
 </body>
 </html>
