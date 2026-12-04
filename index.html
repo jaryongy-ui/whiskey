@@ -48,6 +48,17 @@
   setTimeout(function () { introDone = true; go(); }, 1550);
   setTimeout(function () { if (!finished) document.getElementById('msg').classList.add('on'); }, 2200);
   setTimeout(function () { if (!finished) { var a = document.getElementById('direct'); a.style.display = 'inline-block'; splash.style.pointerEvents = 'auto'; } }, 12000);
+  // 로그인 유지 정보를 이 홈 화면 앱에 보관(아이폰은 앱을 종료하면 구글 화면 안쪽 저장소를 지움)
+  window.addEventListener('message', function (e) {
+    var host = '';
+    try { host = new URL(e.origin).hostname; } catch (x) {}
+    if (!/\.googleusercontent\.com$/.test(host)) return;
+    var d = e.data || {}, key = 'shell_' + String(d.app || '');
+    try {
+      if (d.band === 'hello') e.source.postMessage({ band: 'auth', auth: JSON.parse(localStorage.getItem(key) || 'null') }, e.origin);
+      if (d.band === 'save') { if (d.auth) localStorage.setItem(key, JSON.stringify(d.auth)); else localStorage.removeItem(key); }
+    } catch (x) {}
+  });
   // 앱이 첫 화면 로고 위치를 알려 주면 그 자리로 이동
   window.addEventListener('message', function (e) {
     var d = e.data;
