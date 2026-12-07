@@ -55,12 +55,20 @@
     document.documentElement.style.setProperty('--gap', (navigator.standalone && dark) ? '12px' : '0px');
     fitHeight();
   }
+  // 앱 화면 높이: 화면 맨 아래까지. 구글 화면 안쪽 앱이 실제로 보이는 높이를 알려 주면 모자란 만큼 더 늘림
+  var extra = 0;
+  function screenBottom() {
+    if (!navigator.standalone || !screen.height) return window.innerHeight;
+    return window.innerWidth > window.innerHeight ? Math.min(screen.height, screen.width) : Math.max(screen.height, screen.width);
+  }
   function fitHeight() {
     var top = app.getBoundingClientRect().top;
-    var full = (navigator.standalone && screen.height) ? Math.max(screen.height, screen.width) : window.innerHeight;
-    if (navigator.standalone && window.innerWidth > window.innerHeight) full = Math.min(screen.height, screen.width);
-    // 화면 아래까지 빈틈이 없도록 넉넉하게 잡음(넘치는 부분은 앱이 스스로 재서 여백으로 보정)
-    app.style.height = Math.max(full, window.innerHeight, document.documentElement.clientHeight) + 'px';
+    app.style.height = Math.max(200, screenBottom() - top + extra) + 'px';
+  }
+  function fitToApp(vis) {
+    var want = screenBottom() - app.getBoundingClientRect().top;
+    var gap = want - vis;
+    if (Math.abs(gap) > 2) { extra = Math.max(0, Math.min(400, extra + gap)); fitHeight(); }
   }
   fitHeight();
   window.addEventListener('resize', fitHeight);
@@ -78,6 +86,7 @@
     var d = e.data || {}, key = 'shell_' + String(d.app || '');
     try {
       if (d.band === 'top') setGap(!!d.dark);
+      if (d.band === 'size' && d.vis > 0) fitToApp(d.vis);
       if (d.band === 'hello') e.source.postMessage({ band: 'auth', auth: JSON.parse(localStorage.getItem(key) || 'null') }, e.origin);
       if (d.band === 'save') { if (d.auth) localStorage.setItem(key, JSON.stringify(d.auth)); else localStorage.removeItem(key); }
     } catch (x) {}
