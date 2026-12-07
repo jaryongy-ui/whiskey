@@ -18,12 +18,13 @@
   html, body { margin: 0; height: 100%; background: #f6f1e7; overflow: hidden; }
   html, body { overscroll-behavior: none; }
   /* 앱 화면은 항상 화면 전체를 덮음. 상단 시간·배터리 줄 높이는 앱에 알려 주고, 앱이 그만큼 안쪽 여백을 둠 */
-  html.standalone, html.standalone body { background: #161412; }
-  /* 아이폰 홈 화면 앱은 화면 높이를 상단 줄만큼 짧게 알려 주므로, 그만큼 더해 화면 맨 아래까지 채움 */
-  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + env(safe-area-inset-top, 0px)); border: 0; background: transparent; opacity: 0; transition: opacity .35s ease; }
+  /* 홈 화면 앱 맨 아래(아이폰이 앱에 내주지 않는 영역)는 앱 바탕과 같은 색으로 */
+  html.standalone, html.standalone body { background: #f6f1e7; }
+  /* 앱 화면은 이 페이지의 보이는 영역과 정확히 같은 크기로(더 크게 잡으면 아이폰에서 터치 위치가 어긋남) */
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .35s ease; }
   iframe.on { opacity: 1; }
   /* 앱이 서서히 나타나는 동안 뒤의 검은 바탕이 비치지 않도록 크림색 받침 */
-  #under { position: fixed; top: 0; left: 0; right: 0; height: calc(100% + env(safe-area-inset-top, 0px)); background: #f6f1e7; }
+  #under { position: fixed; inset: 0; background: #f6f1e7; }
   #splash { position: fixed; inset: 0; z-index: 2; background: #f6f1e7; transition: background-color .35s ease; pointer-events: none; }
   #splash.clear { background-color: rgba(246, 241, 231, 0); }
   #logo { position: absolute; left: 50%; top: 42%; width: 150px; height: 150px; margin: -75px 0 0 -75px; transform-origin: 50% 50%; }
