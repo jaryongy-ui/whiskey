@@ -63,11 +63,12 @@
   }
   function fitHeight() {
     var top = app.getBoundingClientRect().top;
-    app.style.height = Math.max(200, screenBottom() - top + extra) + 'px';
+    // 화면 아래로 300px 더 길게 잡아 어떤 경우에도 아래가 비지 않게 함(넘친 부분은 앱이 스스로 재서 보정)
+    app.style.height = Math.max(200, screenBottom() - top + extra + 300) + 'px';
   }
   function fitToApp(vis) {
     var want = screenBottom() - app.getBoundingClientRect().top;
-    var gap = want - vis;
+    var gap = want - vis;   // 보이는 높이가 화면보다 모자라면 그만큼 더 늘림
     if (Math.abs(gap) > 2) { extra = Math.max(0, Math.min(400, extra + gap)); fitHeight(); }
   }
   fitHeight();
@@ -104,7 +105,7 @@
     try { for (var i = 0; i < w.frames.length; i++) bcast(w.frames[i], msg); } catch (e) {}
   }
   // 앱에 홈 화면 앱의 화면 높이를 알려 줌(진단용)
-  setInterval(function () { bcast(app.contentWindow, { band: 'shell', h: window.innerHeight, sh: screen.height }); }, 2000);
+  setInterval(function () { bcast(app.contentWindow, { band: 'shell', h: window.innerHeight, sh: screen.height, fh: Math.round(app.getBoundingClientRect().height), top: Math.round(app.getBoundingClientRect().top), extra: extra, sa: !!navigator.standalone }); }, 2000);
   function go() {
     if (finished || !introDone || !target) return;
     finished = true;
