@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <style>
   html, body { margin: 0; height: 100%; background: #f6f1e7; overflow: hidden; }
+  html, body { position: fixed; inset: 0; overscroll-behavior: none; touch-action: manipulation; }
   /* 홈 화면 앱에서만: 상단 시간·배터리 줄 아래로 앱을 내림. 메인 화면(검은 헤더)일 때는 조금 더 여유를 두고 그 자리를 헤더 색으로 채움 */
   html.standalone, html.standalone body { background: #161412; }
   iframe { position: fixed; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + var(--gap, 0px)); width: 100%; height: calc(100% - var(--gap, 0px)); border: 0; background: transparent; opacity: 0; transition: opacity .35s ease; }
@@ -63,13 +64,12 @@
   }
   function fitHeight() {
     var top = app.getBoundingClientRect().top;
-    // 화면 아래로 300px 더 길게 잡아 어떤 경우에도 아래가 비지 않게 함(넘친 부분은 앱이 스스로 재서 보정)
-    app.style.height = Math.max(200, screenBottom() - top + extra + 300) + 'px';
+    app.style.height = Math.max(200, screenBottom() - top + extra) + 'px';
   }
   function fitToApp(vis) {
     var want = screenBottom() - app.getBoundingClientRect().top;
     var gap = want - vis;   // 보이는 높이가 화면보다 모자라면 그만큼 더 늘림
-    if (Math.abs(gap) > 2) { extra = Math.max(0, Math.min(400, extra + gap)); fitHeight(); }
+    if (Math.abs(gap) > 2) { extra = Math.max(0, Math.min(120, extra + gap)); fitHeight(); }
   }
   fitHeight();
   window.addEventListener('resize', fitHeight);
