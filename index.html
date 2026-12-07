@@ -59,7 +59,8 @@
     var top = app.getBoundingClientRect().top;
     var full = (navigator.standalone && screen.height) ? Math.max(screen.height, screen.width) : window.innerHeight;
     if (navigator.standalone && window.innerWidth > window.innerHeight) full = Math.min(screen.height, screen.width);
-    app.style.height = Math.max(200, full - top) + 'px';
+    // 화면 아래까지 빈틈이 없도록 넉넉하게 잡음(넘치는 부분은 앱이 스스로 재서 여백으로 보정)
+    app.style.height = Math.max(full, window.innerHeight, document.documentElement.clientHeight) + 'px';
   }
   fitHeight();
   window.addEventListener('resize', fitHeight);
